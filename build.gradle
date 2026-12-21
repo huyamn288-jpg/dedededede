@@ -14,11 +14,16 @@ repositories {
 	maven { url = 'https://maven.fabricmc.net/' }
 }
 
+def yarnVersion = project.findProperty('yarn_mappings') ?: "${project.minecraft_version}+build.1"
+def fabricApiVersion = project.findProperty('fabric_api_version')
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	mappings "net.fabricmc:yarn:${yarnVersion}:v2"
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	if (fabricApiVersion) {
+		modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+	}
 }
 
 java {
