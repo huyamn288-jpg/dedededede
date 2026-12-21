@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "orbital",
+  "version": "${version}",
+  "name": "Orbital Remote",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.orbital.OrbitalMod"],
+    "client": ["com.example.orbital.client.OrbitalClientMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0"
+  }
+}
